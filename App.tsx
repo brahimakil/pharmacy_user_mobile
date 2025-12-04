@@ -1,20 +1,29 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { AuthProvider, setNavigationRef } from './src/context/AuthContext';
+import { NotificationProvider } from './src/context/NotificationContext';
+import RootNavigator from './src/navigation/RootNavigator';
 
 export default function App() {
+  const navigationRef = React.useRef<any>(null);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <SafeAreaProvider>
+      <AuthProvider>
+        <NotificationProvider>
+          <NavigationContainer 
+            ref={navigationRef}
+            onReady={() => {
+              setNavigationRef(navigationRef.current);
+            }}
+          >
+            <RootNavigator />
+            <StatusBar style="auto" />
+          </NavigationContainer>
+        </NotificationProvider>
+      </AuthProvider>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
